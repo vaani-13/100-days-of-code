@@ -1,0 +1,25 @@
+#include <stdio.h>
+int main(){
+    int n;
+    printf("Enter the size of the array: ");
+    scanf("%d",&n);
+    int arr[n];
+    printf("Enter %d elements of the array:\n",n);
+    for(int i=0;i<n;i++)
+        scanf("%d",&arr[i]);
+    printf("Next greater elements for each element:\n");
+    for(int i=0;i<n;i++){
+        int next=-1;
+        for(int j=i+1;j<n;j++){
+            if(arr[j]>arr[i]){
+                next=arr[j];
+                break;
+            }
+        }
+        printf("%d",next);
+        if(i!=n-1) printf(", ");
+    }
+    printf("\n");
+    return 0;
+}
+
